@@ -13,8 +13,8 @@ from services.image_lsb import embed as embed_image
 from services.crypto import encrypt, decrypt
 from services.detection import analyze_image_lsb
 from services.image_lsb import (
-    embed as embed_image,
-    extract as extract_image,
+    embed as embed_image_matching,
+    extract as extract_image_matching,
 )
 
 from services.audio_lsb import (
@@ -175,7 +175,7 @@ def encode_png():
 
     try:
         encrypted_payload = encrypt(secret_message.encode("utf-8"), passphrase)
-        embed_image(input_path, encrypted_payload, output_path)
+        embed_image_matching(input_path, encrypted_payload, output_path)
 
         detection_result = analyze_image_lsb(output_path)
 
@@ -223,7 +223,7 @@ def decode_image():
             if image.format != "PNG":
                 raise ValueError("Only valid PNG images are supported.")
 
-        encrypted_payload = extract_image(input_path)
+        encrypted_payload = extract_image_matching(input_path)
         message = decrypt(encrypted_payload, passphrase).decode("utf-8")
 
         return jsonify({"message": message}), 200
