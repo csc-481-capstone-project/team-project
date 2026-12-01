@@ -27,3 +27,12 @@ Working with this team, I aim to complete the project and obtain my diploma.
 3. Edit only your own member section in this file.
 4. Stage the change, write a commit messgage for team-members to understand, and commit it in Source Control.
 5. Publish the branch, open a pull request on GitHub, and ask the team leader to merge it into `main`.
+
+## Execution instructions
+Step 1: Create a new terminal and run python -m venv .venv
+Step 2: Run .\.venv\Scripts\Activate.ps1
+Step 3:  Run python -m pip install --upgrade pip in the -venv terminal
+Step 4: Run python -m pip install -r requirements.txt
+Step 5: Run python app.py
+step 6: follow the web address to http://127.0.0.1:5000
+Step 7: Shut down the sandbox when finished.
